@@ -82,9 +82,9 @@ class FixSuite extends FunSuite:
       "US0378331005", Side.Buy, 1000, BigDecimal("189.25"), "USD",
       LocalDate.of(2026, 12, 15), LocalDate.of(2026, 12, 16), "BRKAUS33", "FUND-A"
     )
-    // `new` keeps the precise case type; the enum case apply would widen it to State
+    // `new` keeps the precise case type; an enum case's apply and copy both widen it to State
     val v1 = new State.Active(TradeId("T-1"), details, ConfirmationStatus.ConfirmationSent, 1, None)
-    val v2 = v1.copy(confirmationVersion = 2)
+    val v2 = new State.Active(v1.tradeId, v1.details, v1.status, 2, v1.lastDispute)
 
     val first  = FixCodec.parse(FixTranslator.confirmation(v1, "BUYSIDE", "BRKAUS33", 10, at))
     val second = FixCodec.parse(FixTranslator.confirmation(v2, "BUYSIDE", "BRKAUS33", 11, at))
